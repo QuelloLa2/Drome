@@ -18,12 +18,7 @@ class TopHome extends StatelessWidget {
       children: [
         Text(textDate, style: TextStyle(fontSize: 32)),
         Expanded(child: SizedBox()),
-        IconButton(
-          onPressed: () {
-            print("Setting");
-          },
-          icon: Icon(Icons.settings_sharp),
-        ),
+        IconButton(onPressed: () {}, icon: Icon(Icons.settings_sharp)),
       ],
     );
   }

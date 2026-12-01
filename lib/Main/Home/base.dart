@@ -19,8 +19,9 @@ class BaseHome extends StatelessWidget {
           dosomespace(45, context),
           TopButton(),
           dosomespace(27, context),
-          RecentGrid(title: "Recently Added"),
-          dosomespace(30, context),
+          HomeGrid(title: "Recently Added", parameter: "newest"),
+          dosomespace(27, context),
+          HomeGrid(title: "Back to Listen", parameter: "recent"),
         ],
       ),
     );

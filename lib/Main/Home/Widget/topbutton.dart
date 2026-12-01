@@ -6,7 +6,7 @@ class TopButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      spacing: 10,
+      spacing: 12,
       children: [
         _button("Shuffle", Icons.shuffle_sharp, _shuffleMusic),
         _button("Favorite", Icons.favorite_sharp, _favoriteMusic),
@@ -14,7 +14,7 @@ class TopButton extends StatelessWidget {
     );
   }
 
-  Expanded _button(String text, IconData data, VoidCallback function) {
+  Widget _button(String text, IconData data, VoidCallback function) {
     return Expanded(
       child: SizedBox(
         height: 60,
