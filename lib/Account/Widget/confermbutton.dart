@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:drome/Utils/storage.dart' as auth;
+import 'package:drome/Utils/storage.dart' as storage;
 import 'package:drome/Api/ping.dart' as ping;
 import 'package:crypto/crypto.dart';
 
@@ -41,10 +41,10 @@ class ConfermButton extends StatelessWidget {
 
     final (data, success) = await ping.pingServer(server, username, password, salt);
     if (success && data == null) {
-      auth.setServer(server);
-      auth.setUsername(username);
-      auth.setPassword(password);
-      auth.setSalt(salt);
+      storage.setServer(server);
+      storage.setUsername(username);
+      storage.setPassword(password);
+      storage.setSalt(salt);
       updateAuth();
     }
   }

@@ -4,5 +4,12 @@ class Artist {
 
   final String coverArt;
 
-  Artist({required this.idArtist, required this.nameArtist, required this.coverArt});
+  int time;
+
+  Artist({
+    required this.idArtist,
+    required this.nameArtist,
+    required this.coverArt,
+    required this.time,
+  });
 }

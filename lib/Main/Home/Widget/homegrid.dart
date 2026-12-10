@@ -1,14 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:drome/Utils/get_uri.dart';
 import 'package:flutter/material.dart';
-import 'package:drome/Api/RecentSongs/getcoverid.dart';
-import 'package:drome/Api/RecentSongs/getimage.dart';
-import 'package:drome/Utils/storage.dart' as storage;
+import 'package:drome/Api/HomeGrid/get_image.dart';
 
 class HomeGrid extends StatefulWidget {
-  const HomeGrid({super.key, required this.title, required this.parameter});
+  const HomeGrid({super.key, required this.title, this.parameter, required this.function});
 
   final String title;
-  final String parameter;
+  final String? parameter;
+  final Function function;
 
   @override
   State<HomeGrid> createState() => _HomeGridState();
@@ -17,15 +17,15 @@ class HomeGrid extends StatefulWidget {
 class _HomeGridState extends State<HomeGrid> {
   late List<String> listImages;
   late List<String> listName;
-  late List<String> listArtist;
+  late List<String> listMore;
   final double imageSize = 110;
 
   @override
   void initState() {
     listImages = [];
     listName = [];
-    listArtist = [];
-    getImages(widget.parameter);
+    listMore = [];
+    getImages();
     super.initState();
   }
 
@@ -68,7 +68,7 @@ class _HomeGridState extends State<HomeGrid> {
             overflow: TextOverflow.ellipsis,
           ),
           Text(
-            listArtist[index],
+            listMore[index],
             maxLines: 1,
             style: TextStyle(fontSize: 12),
             overflow: TextOverflow.ellipsis,
@@ -78,26 +78,12 @@ class _HomeGridState extends State<HomeGrid> {
     );
   }
 
-  void getImages(String parameter) async {
-    final result = await Future.wait([
-      storage.getServer(),
-      storage.getUsername(),
-      storage.getPassword(),
-      storage.getSalt(),
-    ]);
-
-    Map<String, String?> listUser = {
-      "Server": result[0],
-      "Username": result[1],
-      "Password": result[2],
-      "Salt": result[3],
-    };
-
-    final (idCover, names, artist) = await getCoverId(listUser, parameter);
+  void getImages() async {
+    final (idCover, names, artist) = await widget.function(widget.parameter, 12);
     for (var i = 0; i < idCover.length; i++) {
-      listImages.add(getImage(idCover[i], imageSize.toInt(), listUser));
+      listImages.add(getImage(idCover[i], imageSize.toInt(), await getUser()));
       listName.add(names[i]);
-      listArtist.add(artist[i]);
+      listMore.add(artist[i]);
     }
     if (!mounted) return;
     setState(() {});
