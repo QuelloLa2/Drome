@@ -6,13 +6,17 @@ class TopHome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String textDate = "";
-    DateTime currentTime = DateTime.now();
+    final int hour = DateTime.now().hour;
 
-    if (currentTime.hour >= 23 && currentTime.hour < 5) textDate = "Good Night";
-    if (currentTime.hour >= 5 && currentTime.hour < 14) textDate = "Good Morning";
-    if (currentTime.hour >= 14 && currentTime.hour < 17) textDate = "Good Afternoon";
-    if (currentTime.hour >= 17) textDate = "Good Evening";
-
+    if (hour >= 23 || hour < 5) {
+      textDate = "Good Night";
+    } else if (hour < 14) {
+      textDate = "Good Morning";
+    } else if (hour < 17) {
+      textDate = "Good Afternoon";
+    } else {
+      textDate = "Good Evening";
+    }
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [

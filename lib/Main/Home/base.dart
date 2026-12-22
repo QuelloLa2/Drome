@@ -1,5 +1,5 @@
-import 'package:drome/Api/HomeGrid/get_coverid.dart';
-import 'package:drome/Api/HomeGrid/get_mostlistenartists.dart';
+import 'package:drome/Api/Home/get_coverid.dart';
+import 'package:drome/Api/Home/get_mostlistenartists.dart';
 import 'package:drome/Main/Home/Widget/homegrid.dart';
 import 'package:drome/Main/Home/Widget/top.dart';
 import 'package:drome/Main/Home/Widget/topbutton.dart';

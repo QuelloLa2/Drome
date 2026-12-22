@@ -1,0 +1,1 @@
+- Check internet every (timer) for no connection

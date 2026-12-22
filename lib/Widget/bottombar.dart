@@ -18,6 +18,7 @@ class Bottombar extends StatelessWidget {
           color: isSelected ? Color(0xFFF0F0F0) : Color(0xFF959595),
         );
       }),
+      indicatorColor: Colors.transparent,
       selectedIndex: currentPage,
       onDestinationSelected: changePage,
       destinations: [
@@ -29,6 +30,18 @@ class Bottombar extends StatelessWidget {
   }
 
   NavigationDestination _barItem(IconData icon, String label) {
-    return NavigationDestination(icon: Icon(icon), label: label);
+    return NavigationDestination(
+      icon: Icon(icon),
+      label: label,
+      selectedIcon: Container(
+        height: 36,
+        width: 36,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.all(Radius.circular(2)),
+          color: Color(0x50005A5A),
+        ),
+        child: Icon(icon),
+      ),
+    );
   }
 }

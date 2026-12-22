@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:drome/Utils/get_uri.dart';
 import 'package:flutter/material.dart';
-import 'package:drome/Api/HomeGrid/get_image.dart';
+import 'package:drome/Api/Home/get_image.dart';
 
 class HomeGrid extends StatefulWidget {
   const HomeGrid({super.key, required this.title, this.parameter, required this.function});
@@ -15,16 +15,13 @@ class HomeGrid extends StatefulWidget {
 }
 
 class _HomeGridState extends State<HomeGrid> {
-  late List<String> listImages;
-  late List<String> listName;
-  late List<String> listMore;
+  List<String>? listImages;
+  List<String>? listName;
+  List<String>? listMore;
   final double imageSize = 110;
 
   @override
   void initState() {
-    listImages = [];
-    listName = [];
-    listMore = [];
     getImages();
     super.initState();
   }
@@ -41,7 +38,10 @@ class _HomeGridState extends State<HomeGrid> {
           scrollDirection: Axis.horizontal,
           child: Row(
             spacing: 15,
-            children: List.generate(listImages.length, (index) => _createCard(index)),
+            children: List.generate(
+              listImages == null ? 12 : listImages!.length,
+              (index) => _createCard(index),
+            ),
           ),
         ),
       ],
@@ -53,37 +53,49 @@ class _HomeGridState extends State<HomeGrid> {
       width: 130,
       child: Column(
         children: [
-          CachedNetworkImage(
-            imageUrl: listImages[index],
-            progressIndicatorBuilder: (context, url, downloadProgress) => Padding(
-              padding: EdgeInsetsGeometry.all(32),
-              child: CircularProgressIndicator(value: downloadProgress.progress),
-            ),
-          ),
+          listImages == null
+              ? Padding(
+                  padding: EdgeInsetsGeometry.all(14),
+                  child: Icon(Icons.broken_image_sharp, size: 50),
+                )
+              : CachedNetworkImage(
+                  imageUrl: listImages![index],
+                  progressIndicatorBuilder: (context, url, downloadProgress) => Padding(
+                    padding: EdgeInsetsGeometry.all(32),
+                    child: CircularProgressIndicator(value: downloadProgress.progress),
+                  ),
+                ),
           SizedBox(height: 5),
-          Text(
-            listName[index],
-            maxLines: 1,
-            style: TextStyle(fontSize: 16),
-            overflow: TextOverflow.ellipsis,
-          ),
-          Text(
-            listMore[index],
-            maxLines: 1,
-            style: TextStyle(fontSize: 12),
-            overflow: TextOverflow.ellipsis,
-          ),
+
+          listName == null ? _getText("No connection", 16) : _getText(listName![index], 16),
+
+          listMore == null ? _getText("", 14) : _getText(listMore![index], 14),
         ],
       ),
     );
   }
 
+  Text _getText(String text, double size) {
+    return Text(
+      text,
+      maxLines: 1,
+      style: TextStyle(fontSize: size),
+      overflow: TextOverflow.ellipsis,
+    );
+  }
+
   void getImages() async {
-    final (idCover, names, artist) = await widget.function(widget.parameter, 12);
-    for (var i = 0; i < idCover.length; i++) {
-      listImages.add(getImage(idCover[i], imageSize.toInt(), await getUser()));
-      listName.add(names[i]);
-      listMore.add(artist[i]);
+    final (idCover, names, artist, success) = await widget.function(widget.parameter, 12);
+    if (success) {
+      listImages = [];
+      listName = [];
+      listMore = [];
+
+      for (var i = 0; i < idCover.length; i++) {
+        listImages!.add(getImage(idCover[i], imageSize.toInt(), await getUser()));
+        listName!.add(names[i]);
+        listMore!.add(artist[i]);
+      }
     }
     if (!mounted) return;
     setState(() {});

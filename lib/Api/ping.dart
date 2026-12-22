@@ -28,9 +28,7 @@ Future<(dynamic, bool)> pingServer(
 }
 
 Future<Uri> _getUri(String server, String? hashPassword, String? salt, String username) async {
-  final url = server;
-
-  final uri = Uri.parse(url);
+  final uri = Uri.parse(server);
 
   return Uri(
     scheme: uri.scheme,
