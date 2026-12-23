@@ -1,6 +1,6 @@
 import 'package:drome/Main/Home/base.dart';
 import 'package:drome/Main/Library/base.dart';
-import 'package:drome/Widget/bottombar.dart';
+import 'package:drome/BottomBar/bottombar.dart';
 import 'package:flutter/material.dart';
 
 class BaseMain extends StatefulWidget {

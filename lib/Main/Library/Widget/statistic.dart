@@ -46,8 +46,8 @@ class _StatisticBoxState extends State<StatisticBox> {
     return Column(
       spacing: 8,
       children: [
-        Text(text, style: TextStyle(fontSize: 20)),
-        Text(label, style: TextStyle(fontSize: 20)),
+        Text(text, style: TextStyle(fontSize: 22)),
+        Text(label, style: TextStyle(fontSize: 18)),
       ],
     );
   }
@@ -60,5 +60,7 @@ class _StatisticBoxState extends State<StatisticBox> {
       countTracks = numberTracks;
       countAudio = numberAudio;
     }
+    if (!mounted) return;
+    setState(() {});
   }
 }

@@ -23,7 +23,7 @@ class _BaseLibraryState extends State<BaseLibrary> {
             TopLibrary(),
             dosomespace(35, context),
             StatisticBox(),
-            dosomespace(35, context),
+            dosomespace(30, context),
             LibraryView(),
           ],
         ),

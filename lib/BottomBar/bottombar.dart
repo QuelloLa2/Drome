@@ -9,6 +9,7 @@ class Bottombar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NavigationBar(
+      overlayColor: WidgetStatePropertyAll(Colors.transparent),
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final isSelected = states.contains(WidgetState.selected);
         final baseStyle = Theme.of(context).textTheme.labelMedium ?? const TextStyle();
@@ -37,7 +38,7 @@ class Bottombar extends StatelessWidget {
         height: 36,
         width: 36,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(2)),
+          borderRadius: BorderRadius.all(Radius.circular(3)),
           color: Color(0x50005A5A),
         ),
         child: Icon(icon),

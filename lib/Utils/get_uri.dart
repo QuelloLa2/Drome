@@ -79,3 +79,24 @@ Future<Uri> getUriArtist(String id) async {
     },
   );
 }
+
+Future<Uri> getUriPlaylists() async {
+  Map<String, String?> listUser = await getUser();
+
+  final uri = Uri.parse(listUser["Server"]!);
+
+  return Uri(
+    scheme: uri.scheme,
+    host: uri.host,
+    path: "rest/getPlaylists",
+    port: uri.port,
+    queryParameters: {
+      'f': 'json',
+      'v': '1.16.1',
+      'c': 'Drome',
+      'u': '${listUser["Username"]}',
+      't': '${listUser["Password"]}',
+      's': '${listUser["Salt"]}',
+    },
+  );
+}
