@@ -2,7 +2,7 @@ import 'package:drome/Api/Library/get_numbertrack.dart';
 import 'package:flutter/widgets.dart';
 
 class StatisticBox extends StatefulWidget {
-  const new({super.key});
+  const StatisticBox({super.key});
 
   @override
   State<StatisticBox> createState() => _StatisticBoxState();

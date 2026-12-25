@@ -1,1 +1,3 @@
 - Check internet every (timer) for no connection
+- Popup for no connection
+- Search on every change (letters > 2)

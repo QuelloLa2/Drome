@@ -1,14 +1,21 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:drome/Utils/get_uri.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:drome/Api/Home/get_image.dart';
 
 class HomeGrid extends StatefulWidget {
-  const HomeGrid({super.key, required this.title, this.parameter, required this.function});
+  const HomeGrid({
+    super.key,
+    required this.title,
+    this.parameter,
+    required this.function,
+    required this.items,
+  });
 
   final String title;
   final String? parameter;
   final Function function;
+  final int items;
 
   @override
   State<HomeGrid> createState() => _HomeGridState();
@@ -39,7 +46,7 @@ class _HomeGridState extends State<HomeGrid> {
           child: Row(
             spacing: 15,
             children: List.generate(
-              listImages == null ? 12 : listImages!.length,
+              listImages == null ? widget.items : listImages!.length,
               (index) => _createCard(index),
             ),
           ),
@@ -85,7 +92,7 @@ class _HomeGridState extends State<HomeGrid> {
   }
 
   void getImages() async {
-    final (idCover, names, artist, success) = await widget.function(widget.parameter, 12);
+    final (idCover, names, artist, success) = await widget.function(widget.parameter, widget.items);
     if (success) {
       listImages = [];
       listName = [];

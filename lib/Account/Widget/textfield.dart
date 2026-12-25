@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TextInput extends StatefulWidget {
-  const new({super.key, required this.label, required this._textController});
+  const TextInput({super.key, required this.label, required this._textController});
 
   final String label;
   final TextEditingController _textController;

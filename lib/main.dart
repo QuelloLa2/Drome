@@ -1,7 +1,8 @@
 import 'package:drome/Account/base.dart';
+import 'package:drome/Main/Search/Widget/historydata.dart';
 import 'package:drome/Main/base.dart';
 import 'package:drome/Utils/checklogin.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MainApp());
@@ -38,6 +39,7 @@ class _DromeState extends State<Drome> {
   @override
   void initState() {
     updateAuth();
+    setupData();
     super.initState();
   }
 
